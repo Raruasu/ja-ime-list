@@ -36,13 +36,32 @@ h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.25;margin:0 0 .75rem;font-we
 header.top p{margin:0;color:var(--muted)}
 header.top a{color:var(--accent)}
 .layout{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start}
-aside{position:sticky;top:1rem}
-.search{display:block;margin-bottom:1rem}
+.layout.is-collapsed{grid-template-columns:max-content 1fr}
+aside{position:sticky;top:1rem;max-height:calc(100dvh - 2rem);overflow-y:auto}
+.filters-toggle{display:flex;align-items:center;justify-content:space-between;gap:.6rem;cursor:pointer;font-weight:700;font-size:.95rem;
+  padding:.55rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;list-style:none;user-select:none;white-space:nowrap}
+.filters-toggle::-webkit-details-marker{display:none}
+.filters-toggle:hover{border-color:var(--accent)}
+.filters-toggle .ft-right{display:inline-flex;align-items:center;gap:.45rem;margin-left:auto}
+.filters-toggle .ft-arrow::before{content:"▾";display:inline-block;font-size:.85rem;color:var(--muted);transition:transform .15s ease}
+details.filters:not([open])>.filters-toggle .ft-arrow::before{transform:rotate(-90deg)}
+details.filters[open]>.filters-toggle{margin-bottom:.85rem}
+.filter-tools{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+button.link-btn{font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;padding:.15rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+button.link-btn:hover{color:var(--accent)}
+.fbadge{display:none;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 .45rem;font-size:.75rem;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.fbadge.on{display:inline-block}
+.search{display:block;margin-bottom:.9rem}
 .search span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
 .search input{width:100%;font:inherit;color:var(--ink);background:var(--surface);
-  border:0;border-bottom:3px dotted var(--accent);border-radius:2px 2px 0 0;padding:.6rem .7rem}
-fieldset{border:0;margin:0 0 1rem;padding:0}
-legend{font-weight:700;font-size:.9rem;padding:0;margin-bottom:.25rem}
+  border:0;border-bottom:3px dotted var(--accent);border-radius:2px 2px 0 0;padding:.55rem .7rem}
+details.fg{border-bottom:1px solid var(--line);margin:0 0 .75rem;padding:0 0 .55rem}
+details.fg summary{display:flex;align-items:center;gap:.45rem;cursor:pointer;font-weight:700;font-size:.9rem;padding:.2rem 0;list-style:none;user-select:none}
+details.fg summary::-webkit-details-marker{display:none}
+details.fg summary:hover{color:var(--accent)}
+details.fg summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.82rem;transition:transform .15s ease}
+details.fg:not([open])>summary::after{transform:rotate(-90deg)}
+details.fg .fg-body{padding-top:.25rem}
 .opt{display:flex;align-items:center;gap:.5rem;padding:.15rem 0;font-size:.92rem;cursor:pointer}
 .opt input{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
 .opt .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
@@ -51,7 +70,6 @@ legend{font-weight:700;font-size:.9rem;padding:0;margin-bottom:.25rem}
 select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.45rem .5rem}
 button.reset{font:inherit;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:4px;padding:.4rem .8rem;cursor:pointer}
 button.reset:hover{background:var(--accent-soft)}
-details.filters>summary{display:none}
 .count{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
 .count b{color:var(--ink);font-size:1.15rem}
 h2.group{font-size:1rem;margin:1.8rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--ink)}
@@ -76,10 +94,8 @@ h2.group:first-child{margin-top:0}
 .empty p{margin:0 0 1rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 @media (max-width:820px){
-  .layout{grid-template-columns:1fr}
-  aside{position:static}
-  details.filters>summary{display:block;cursor:pointer;font-weight:700;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
-  details.filters[open]>summary{margin-bottom:1rem}
+  .layout,.layout.is-collapsed{grid-template-columns:1fr}
+  aside{position:static;max-height:none;overflow-y:visible}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -91,16 +107,23 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
     <p>IME、変換エンジン、辞書、配列、音声入力までを一覧にしています。掲載や修正は <a href="https://github.com/Raruasu/ja-ime-list">GitHub</a> の Pull Request で受け付けています。</p>
   </header>
   <noscript><p>この一覧は JavaScript で表示します。データは <a href="https://github.com/Raruasu/ja-ime-list/blob/main/data.js">data.js</a> で確認できます。</p></noscript>
-  <div class="layout">
+  <div class="layout" id="layout">
     <aside>
       <details class="filters" id="filters" open>
-        <summary>絞り込み</summary>
+        <summary class="filters-toggle"><span>絞り込み</span><span class="ft-right"><span class="fbadge" id="active-total"></span><span class="ft-arrow" aria-hidden="true"></span></span></summary>
+        <div class="filter-tools">
+          <button type="button" class="link-btn" id="toggle-all">すべて折りたたむ</button>
+          <button type="button" class="link-btn" id="reset-top">条件をクリア</button>
+        </div>
         <label class="search"><span>検索</span><input id="q" type="search" placeholder="名前・説明・エンジンで検索" autocomplete="off"></label>
         <div id="groups"></div>
-        <fieldset><legend>機能</legend>
-          <label class="opt"><input type="checkbox" id="ai">AI変換あり</label>
-          <label class="opt"><input type="checkbox" id="live">ライブ変換あり</label>
-        </fieldset>
+        <details class="fg" open data-g="feature">
+          <summary><span>機能</span><span class="fbadge" data-gb="feature"></span></summary>
+          <div class="fg-body">
+            <label class="opt"><input type="checkbox" id="ai">AI変換あり</label>
+            <label class="opt"><input type="checkbox" id="live">ライブ変換あり</label>
+          </div>
+        </details>
         <label class="sel"><span>並び順</span>
           <select id="sort">
             <option value="type">種類順</option>
@@ -161,21 +184,42 @@ function matches(d,skip){
 function buildGroups(){
   groupsEl.innerHTML="";
   ["type","platform","license","status"].forEach(function(k){
-    var fs=document.createElement("fieldset"),lg=document.createElement("legend");
-    lg.textContent=TITLE[k];fs.appendChild(lg);
+    var dt=document.createElement("details"),sm=document.createElement("summary"),bd=document.createElement("div");
+    dt.className="fg";dt.open=true;dt.setAttribute("data-g",k);
+    sm.innerHTML='<span>'+esc(TITLE[k])+'</span><span class="fbadge" data-gb="'+k+'"></span>';
+    bd.className="fg-body";
     values(k).forEach(function(v){
       var l=document.createElement("label");l.className="opt";
       l.innerHTML='<input type="checkbox" data-k="'+k+'" value="'+esc(v)+'">'+esc(lab(k,v))+'<span class="n" data-n="'+k+':'+esc(v)+'"></span>';
-      fs.appendChild(l);
+      bd.appendChild(l);
     });
-    groupsEl.appendChild(fs);
+    dt.appendChild(sm);dt.appendChild(bd);
+    groupsEl.appendChild(dt);
   });
+}
+function updateBadges(){
+  var total=($("q").value.trim()?1:0)+($("ai").checked?1:0)+($("live").checked?1:0);
+  ["type","platform","license","status"].forEach(function(k){
+    var n=sel[k].size;total+=n;
+    var b=document.querySelector('[data-gb="'+k+'"]');
+    if(b){b.textContent=n;b.classList.toggle("on",n>0)}
+  });
+  var fn=($("ai").checked?1:0)+($("live").checked?1:0);
+  var fb=document.querySelector('[data-gb="feature"]');
+  if(fb){fb.textContent=fn;fb.classList.toggle("on",fn>0)}
+  var tb=$("active-total");
+  if(tb){tb.textContent=total;tb.classList.toggle("on",total>0)}
+}
+function updateToggleAll(){
+  var fgs=document.querySelectorAll("details.fg"),anyOpen=Array.prototype.some.call(fgs,function(d){return d.open});
+  var btn=$("toggle-all");if(btn)btn.textContent=anyOpen?"すべて折りたたむ":"すべて展開する";
 }
 function updateCounts(){
   document.querySelectorAll("[data-n]").forEach(function(el){
     var p=el.getAttribute("data-n").split(":"),k=p[0],v=p.slice(1).join(":");
     el.textContent=data.filter(function(d){return matches(d,k)&&field(d,k).indexOf(v)>=0}).length;
   });
+  updateBadges();
 }
 function order(k){return Object.keys(LABEL[k])}
 function sortRows(rows,mode){
@@ -192,7 +236,7 @@ function sortRows(rows,mode){
 }
 function row(d){
   var u=safeUrl(d.url),name=u?'<a href="'+esc(u)+'" rel="noopener">'+esc(d.name)+'</a>':esc(d.name);
-  var tags='<span class="tag">'+esc(lab("type",d.type))+'</span><span class="tag lic">'+esc(lab("license",d.license))+'</span>';
+  var tags='<span class="tag">'+esc(lab("type",d.type))+'</span>'+(d.license?'<span class="tag lic">'+esc(lab("license",d.license))+'</span>':'');
   if(d.ai)tags+='<span class="tag flag">AI変換</span>';
   if(d.live)tags+='<span class="tag flag">ライブ変換</span>';
   var plat=(d.platforms||[]).map(function(p){return '<span class="tag">'+esc(lab("platform",p))+'</span>'}).join("");
@@ -231,8 +275,19 @@ groupsEl.addEventListener("change",function(e){
 });
 ["q","ai","live","sort"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",render)});
 $("reset").addEventListener("click",reset);
-if(window.matchMedia("(max-width:820px)").matches)$("filters").removeAttribute("open");
-buildGroups();render();
+$("reset-top").addEventListener("click",reset);
+$("toggle-all").addEventListener("click",function(){
+  var fgs=document.querySelectorAll("details.fg"),anyOpen=Array.prototype.some.call(fgs,function(d){return d.open});
+  fgs.forEach(function(d){d.open=!anyOpen});updateToggleAll();
+});
+$("filters").addEventListener("toggle",function(){
+  $("layout").classList.toggle("is-collapsed",!$("filters").open);
+});
+document.addEventListener("toggle",function(e){
+  if(e.target&&e.target.classList&&e.target.classList.contains("fg"))updateToggleAll();
+},true);
+if(window.matchMedia("(max-width:820px)").matches){$("filters").removeAttribute("open");$("layout").classList.add("is-collapsed")}
+buildGroups();updateToggleAll();render();
 })();
 </script>
 </body>

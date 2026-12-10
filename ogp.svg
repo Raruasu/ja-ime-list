@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#3340c8"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+  <text x="600" y="300" font-family="'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">日本語IMEまとめリスト</text>
+  <text x="600" y="390" font-family="'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" font-size="36" fill="#dfe3ff" text-anchor="middle">IME・変換エンジン・辞書・配列・音声入力を一覧に</text>
+</svg>

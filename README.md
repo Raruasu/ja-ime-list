@@ -7,6 +7,8 @@
 ## 構成
 - `index.html` — ページ本体（絞り込みUI）
 - `data.js` — 掲載データ
+- `build.mjs` — `node build.mjs` で noscript 用静的一覧と JSON-LD を `data.js` から生成する（データ更新時に再実行）
+- `ogp.svg` — OGP用画像
 
 ## 掲載・修正の申請
 `data.js` に1件追加・修正してPull Requestを送ってください。

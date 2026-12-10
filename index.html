@@ -82,9 +82,9 @@
   </fieldset>
   <fieldset>
     <legend>開発状況</legend>
-    <label><input type="checkbox" class="f-status" value="active"> 開発中</label>
+    <label><input type="checkbox" class="f-status" value="active" checked> 開発中</label>
     <label><input type="checkbox" class="f-status" value="beta"> ベータ</label>
-    <label><input type="checkbox" class="f-status" value="maintenance"> 保守</label>
+    <label><input type="checkbox" class="f-status" value="maintenance" checked> 保守</label>
     <label><input type="checkbox" class="f-status" value="abandoned"> 終了</label>
   </fieldset>
   <input id="search" type="search" placeholder="名前・メモで検索">
@@ -119,7 +119,7 @@ function render() {
   const items = IME_DATA.filter(d =>
     types.includes(d.type) &&
     (platforms.length === 0 || platforms.every(p => d.platforms.includes(p))) &&
-    (licenses.length === 0 || licenses.includes(d.license)) &&
+    (licenses.length === 0 || (!d.license || licenses.includes(d.license))) &&
     (statuses.length === 0 || statuses.includes(d.status)) &&
     (!aiOnly || d.ai) &&
     (!liveOnly || d.live) &&

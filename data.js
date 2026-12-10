@@ -1,9 +1,10 @@
 // 日本語IMEまとめリスト - データ
-// type: "ime" | "engine"（変換エンジン）
-// platforms: "windows" | "macos" | "linux" | "android" | "ios"
-// license: "oss" | "free"（無料・非OSS） | "paid"（有料）
-// status: "active" | "maintenance" | "abandoned" | "beta"
-// ai: AI変換あり / live: ライブ変換あり
+// type: "ime" | "engine"（変換エンジン） | "framework" | "benchmark" | "dictionary" | "layout"（配列・入力方式） | "voice"（音声入力）
+// platforms: "windows" | "macos" | "linux" | "android" | "ios"（辞書・ベンチマーク等は [] 可）
+// license: "oss" | "free"（無料・非OSS） | "paid"（有料） | ""（該当なし。配列など）
+// status: "active"（開発中） | "beta" | "maintenance"（保守） | "abandoned"（終了）
+// ai: 変換・予測にAI/ニューラルモデルを使う / live: ライブ変換あり
+// developer: 開発者・開発元（任意） / checked: "YYYY-MM" 最終確認年月（任意）
 
 const IME_DATA = [
   // --- IME ---
@@ -13,12 +14,13 @@ const IME_DATA = [
   { name: "Google 日本語入力", type: "ime", platforms: ["windows", "macos"], license: "free", price: "無料", engine: "Mozc系", status: "active", ai: false, live: false, url: "https://www.google.co.jp/ime/", developer: "Google", note: "Web用語辞書を定期自動更新" },
   { name: "ATOK", type: "ime", platforms: ["windows", "macos", "android", "ios"], license: "paid", price: "月660円 / 年7,920円（Passportプレミアム）", engine: "独自", status: "active", ai: true, live: false, url: "https://www.justsystems.com/jp/products/atok/", developer: "ジャストシステム", note: "ジャストシステム。生成AI（ATOK MiRA）あり" },
   { name: "Microsoft IME", type: "ime", platforms: ["windows"], license: "free", price: "Windows同梱", engine: "独自", status: "active", ai: false, live: false, url: "https://support.microsoft.com/ja-jp/windows/microsoft-ime", developer: "Microsoft", note: "Windows標準" },
+  { name: "Copilot Keyboard", type: "ime", platforms: ["windows"], license: "free", price: "無料", engine: "独自（生成AI）", status: "active", ai: true, live: false, url: "https://www.microsoft.com/ja-jp/area/atlife/CopilotKeyboardKyle", developer: "Microsoft", checked: "2026-12", note: "Windows 11専用の新しい日本語IME。生成AIで予測変換を強化。Microsoft IMEとは別にStoreから導入" },
   { name: "Apple 日本語入力", type: "ime", platforms: ["macos", "ios"], license: "free", price: "OS同梱", engine: "独自", status: "active", ai: false, live: true, url: "https://support.apple.com/ja-jp/guide/mac-help/mchl7bab1b9e/mac", developer: "Apple", note: "macOS / iOS標準。macOSはライブ変換あり" },
   { name: "かわせみ4", type: "ime", platforms: ["macos"], license: "paid", price: "3,300円買い切り", engine: "独自", status: "active", ai: false, live: false, url: "https://www.monokakido.jp/ja/kawasemi4.html", developer: "物書堂", note: "物書堂。macOS Ventura以降" },
   { name: "azooKey", type: "ime", platforms: ["ios", "macos"], license: "oss", price: "無料（MIT）", engine: "Zenzai / 独自", status: "active", ai: true, live: true, url: "https://github.com/azooKey", developer: "三輪敬太", note: "iOS・iPadOS版とmacOS版（azooKey-Desktop）。ニューラルかな漢字変換Zenzai、ライブ変換、カスタムキー" },
   { name: "Meltype", type: "ime", platforms: ["windows"], license: "oss", price: "無料（GPL-3.0）", engine: "Microsoft IME / azooKey等を利用", status: "active", ai: false, live: false, url: "https://github.com/yksr-melt/Meltype", developer: "yksr-melt", note: "2026年10月公開。半角/全角キー不要で日英自動判定。Mac・Linuxは試験版" },
   { name: "Hayate", type: "ime", platforms: ["windows", "macos"], license: "free", price: "基本無料", engine: "独自（AI）", status: "beta", ai: true, live: true, url: "https://hayate.im", developer: "Hayate", note: "変換キー不要、打った端から漢字に。手を止めるとAIが文を見直す" },
-  { name: "Anthy", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "Anthy", status: "abandoned", ai: false, live: false, url: "https://github.com/anthy-unicode/anthy-unicode", note: "メンテナンス終了。fcitx5 / IBus / uim対応" },
+  { name: "Anthy", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "Anthy", status: "maintenance", ai: false, live: false, url: "https://github.com/anthy-unicode/anthy-unicode", note: "元のAnthyはメンテナンス終了。UTF-8対応フォークAnthy Unicodeが存続（URLはフォーク）。fcitx5 / IBus / uim対応" },
   { name: "SKK", type: "ime", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "SKK辞書", status: "maintenance", ai: false, live: false, url: "https://skk-dev.github.io/", note: "fcitx5-skk / ibus-skk / CSKK等。実装多数" },
   { name: "KKC", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "libkkc", status: "maintenance", ai: false, live: false, url: "https://github.com/ueno/libkkc", note: "fcitx5-kkc / ibus-kkc" },
   { name: "Gboard", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://support.google.com/gboard", developer: "Google", note: "Google製モバイルキーボード" },
@@ -76,22 +78,22 @@ const IME_DATA = [
   { name: "IPAdic", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "maintenance", ai: false, live: false, url: "https://taku910.github.io/mecab/", note: "MeCabの標準辞書。多くの辞書の品詞体系の基準" },
 
   // --- 配列・入力方式 ---
-  { name: "QWERTYローマ字", type: "layout", platforms: ["windows", "macos", "linux", "android", "ios"], license: "free", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", note: "標準のローマ字入力" },
-  { name: "JISかな", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "4段使う標準かな配列" },
-  { name: "親指シフト（Nicola）", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "https://nicola.sunicom.co.jp/", note: "親指キー同時打鍵で拗音以外を1音1打。富士通発" },
-  { name: "AZIK", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "https://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm", note: "QWERTYローマ字の上位互換拡張。二重母音・撥音拡張" },
-  { name: "薙刀式", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "active", ai: false, live: false, url: "https://oookaworks.seesaa.net/", note: "同時打鍵系カナ配列。大岡俊彦作" },
-  { name: "新下駄配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "4種の同時打鍵シフトで全モーラ1打を実現" },
-  { name: "月配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "新JISを中指シフトで復活させた配列。派生多数" },
-  { name: "飛鳥配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "親指シフト改良、連続シフトと清濁分置" },
-  { name: "蜂蜜小梅配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "小梅配列＋蜂蜜マトリックスで拗音を同時打鍵" },
-  { name: "カタナ式", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "人差し指と中指中心の行段系配列" },
+  { name: "QWERTYローマ字", type: "layout", platforms: ["windows", "macos", "linux", "android", "ios"], license: "", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", note: "標準のローマ字入力" },
+  { name: "JISかな", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "4段使う標準かな配列" },
+  { name: "親指シフト（Nicola）", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "https://nicola.sunicom.co.jp/", note: "親指キー同時打鍵で拗音以外を1音1打。富士通発" },
+  { name: "AZIK", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "https://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm", note: "QWERTYローマ字の上位互換拡張。二重母音・撥音拡張" },
+  { name: "薙刀式", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "active", ai: false, live: false, url: "https://oookaworks.seesaa.net/", note: "同時打鍵系カナ配列。大岡俊彦作" },
+  { name: "新下駄配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "4種の同時打鍵シフトで全モーラ1打を実現" },
+  { name: "月配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "新JISを中指シフトで復活させた配列。派生多数" },
+  { name: "飛鳥配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "親指シフト改良、連続シフトと清濁分置" },
+  { name: "蜂蜜小梅配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "小梅配列＋蜂蜜マトリックスで拗音を同時打鍵" },
+  { name: "カタナ式", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "人差し指と中指中心の行段系配列" },
   { name: "GODAN", type: "layout", platforms: ["android"], license: "oss", price: "無料", engine: "-", status: "beta", ai: false, live: false, url: "", note: "子音と母音を組み合わせるモバイルキーボード配列" },
 
   // --- モバイルIME（追加） ---
   { name: "Microsoft SwiftKey", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://www.microsoft.com/ja-jp/swiftkey", developer: "Microsoft", note: "予測変換とグライド入力が強いモバイルキーボード" },
   { name: "FSKAREN", type: "ime", platforms: ["android"], license: "paid", price: "980円", engine: "独自", status: "maintenance", ai: false, live: false, url: "", developer: "富士通", note: "富士通系のAndroid日本語入力。手書き対応" },
-  { name: "Wnn Keyboard Lab", type: "ime", platforms: ["android"], license: "free", price: "無料（課金あり）", engine: "iWnn", status: "maintenance", ai: false, live: false, url: "", developer: "オムロン", note: "オムロンのAndroidキーボード。クラウド辞書は2026年3月終了予定" },
+  { name: "Wnn Keyboard Lab", type: "ime", platforms: ["android"], license: "free", price: "無料（課金あり）", engine: "iWnn", status: "maintenance", ai: false, live: false, url: "", developer: "オムロン", note: "オムロンのAndroidキーボード。クラウド辞書は2026年3月31日で終了" },
   { name: "アルテ日本語入力", type: "ime", platforms: ["android"], license: "free", price: "無料", engine: "独自", status: "maintenance", ai: false, live: false, url: "", note: "Android日本語キーボード" },
   { name: "WordBoard", type: "ime", platforms: ["ios", "android"], license: "free", price: "無料（課金あり）", engine: "-", status: "active", ai: false, live: false, url: "", note: "定型文入力に特化したキーボード" },
 
@@ -108,8 +110,8 @@ const IME_DATA = [
   { name: "Hime", type: "framework", platforms: ["linux"], license: "oss", price: "無料", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "台湾発の入力メソッドフレームワーク。Anthy内蔵" },
   { name: "alt-cannadic", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "Canna用の拡張辞書" },
   { name: "EDICT2 / JMdict", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "https://www.edrdg.org/jmdict/j_jmdict.html", note: "和英辞書。UT辞書等に取り込まれている" },
-  { name: "フリック入力", type: "layout", platforms: ["android", "ios"], license: "free", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", note: "テンキーで上下左右にフリックして母音を選ぶモバイル標準" },
-  { name: "トグル入力", type: "layout", platforms: ["android", "ios"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "ケータイ式の連打入力" },
-  { name: "Dvorak", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "英語配列。ローマ字入力の土台として使う人も" },
-  { name: "Colemak", type: "layout", platforms: ["windows", "macos", "linux"], license: "free", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "QWERTY改良の英語配列" },
+  { name: "フリック入力", type: "layout", platforms: ["android", "ios"], license: "", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", note: "テンキーで上下左右にフリックして母音を選ぶモバイル標準" },
+  { name: "トグル入力", type: "layout", platforms: ["android", "ios"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "ケータイ式の連打入力" },
+  { name: "Dvorak", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "英語配列。ローマ字入力の土台として使う人も" },
+  { name: "Colemak", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "QWERTY改良の英語配列" },
 ];

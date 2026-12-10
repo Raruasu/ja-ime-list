@@ -37,7 +37,12 @@ const listHtml =
   items
     .map((d) => {
       const name = d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name);
-      return `<li>${name}${d.note ? " — " + esc(d.note) : ""}</li>`;
+      const extra =
+        (d.licenseUrl
+          ? ` <a href="${esc(d.licenseUrl)}" rel="noopener">ライセンス${d.licenseDetail ? `（${esc(d.licenseDetail)}）` : ""} ↗</a>`
+          : "") +
+        (d.readmeUrl ? ` <a href="${esc(d.readmeUrl)}" rel="noopener">README ↗</a>` : "");
+      return `<li>${name}${d.note ? " — " + esc(d.note) : ""}${extra}</li>`;
     })
     .join("") +
   "</ol>";

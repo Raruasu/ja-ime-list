@@ -15,11 +15,12 @@ const IME_DATA = [
   { name: "ATOK", type: "ime", platforms: ["windows", "macos", "android", "ios"], license: "paid", price: "月660円 / 年7,920円（Passportプレミアム）", engine: "独自", status: "active", ai: true, live: false, url: "https://www.justsystems.com/jp/products/atok/", developer: "ジャストシステム", note: "ジャストシステム。生成AI（ATOK MiRA）あり" },
   { name: "Microsoft IME", type: "ime", platforms: ["windows"], license: "free", price: "Windows同梱", engine: "独自", status: "active", ai: false, live: false, url: "https://support.microsoft.com/ja-jp/windows/microsoft-ime", developer: "Microsoft", note: "Windows標準" },
   { name: "Copilot Keyboard", type: "ime", platforms: ["windows"], license: "free", price: "無料", engine: "独自（生成AI）", status: "active", ai: true, live: false, url: "https://www.microsoft.com/ja-jp/area/atlife/CopilotKeyboardKyle", developer: "Microsoft", checked: "2026-12", note: "Windows 11専用の新しい日本語IME。生成AIで予測変換を強化。Microsoft IMEとは別にStoreから導入" },
+  { name: "Beki IME", type: "ime", platforms: ["windows"], license: "free", price: "無料", engine: "独自（文法ルール＋辞書）", status: "active", ai: false, live: true, url: "https://forest.watch.impress.co.jp/docs/review/2161379.html", checked: "2026-12", note: "Windows 11向け。ライブ変換・予測補完・校正支援、Excel等を辞書にできるライブ辞書。カスタマイズ性が高い" },
   { name: "Apple 日本語入力", type: "ime", platforms: ["macos", "ios"], license: "free", price: "OS同梱", engine: "独自", status: "active", ai: false, live: true, url: "https://support.apple.com/ja-jp/guide/mac-help/mchl7bab1b9e/mac", developer: "Apple", note: "macOS / iOS標準。macOSはライブ変換あり" },
   { name: "かわせみ4", type: "ime", platforms: ["macos"], license: "paid", price: "3,300円買い切り", engine: "独自", status: "active", ai: false, live: false, url: "https://www.monokakido.jp/ja/kawasemi4.html", developer: "物書堂", note: "物書堂。macOS Ventura以降" },
   { name: "azooKey", type: "ime", platforms: ["ios", "macos"], license: "oss", price: "無料（MIT）", engine: "Zenzai / 独自", status: "active", ai: true, live: true, url: "https://github.com/azooKey", developer: "三輪敬太", note: "iOS・iPadOS版とmacOS版（azooKey-Desktop）。ニューラルかな漢字変換Zenzai、ライブ変換、カスタムキー" },
-  { name: "Meltype", type: "ime", platforms: ["windows"], license: "oss", price: "無料（GPL-3.0）", engine: "Microsoft IME / azooKey等を利用", status: "active", ai: false, live: false, url: "https://github.com/yksr-melt/Meltype", developer: "yksr-melt", note: "2026年10月公開。半角/全角キー不要で日英自動判定。Mac・Linuxは試験版" },
-  { name: "Hayate", type: "ime", platforms: ["windows", "macos"], license: "free", price: "基本無料", engine: "独自（AI）", status: "beta", ai: true, live: true, url: "https://hayate.im", developer: "Hayate", note: "変換キー不要、打った端から漢字に。手を止めるとAIが文を見直す" },
+  { name: "Meltype", type: "ime", platforms: ["windows", "macos", "linux"], license: "oss", price: "無料（GPL-3.0）", engine: "Mozc + Zenzai", status: "active", ai: true, live: true, url: "https://github.com/yksr-melt/Meltype", developer: "yksr-melt", note: "2026-10-05公開。半角/全角キー不要で日英自動判定、ライブ変換あり。v1.6.0で全OSの変換がMozc+Zenzaiに統一。Mac・Linuxはプレビュー版" },
+  { name: "Hayate", type: "ime", platforms: ["windows", "macos"], license: "free", price: "基本無料", engine: "独自（AI）", status: "beta", ai: true, live: true, url: "https://hayate.im", developer: "Hayate", note: "変換キー不要、打った端から漢字に。手を止めるとAIが文を見直す。macOS 15以降・Apple Silicon限定、Linux版は順番待ち" },
   { name: "Anthy", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "Anthy", status: "maintenance", ai: false, live: false, url: "https://github.com/anthy-unicode/anthy-unicode", note: "元のAnthyはメンテナンス終了。UTF-8対応フォークAnthy Unicodeが存続（URLはフォーク）。fcitx5 / IBus / uim対応" },
   { name: "SKK", type: "ime", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "SKK辞書", status: "maintenance", ai: false, live: false, url: "https://skk-dev.github.io/", note: "fcitx5-skk / ibus-skk / CSKK等。実装多数" },
   { name: "KKC", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "libkkc", status: "maintenance", ai: false, live: false, url: "https://github.com/ueno/libkkc", note: "fcitx5-kkc / ibus-kkc" },
@@ -32,7 +33,7 @@ const IME_DATA = [
   { name: "macSKK", type: "ime", platforms: ["macos"], license: "oss", price: "無料", engine: "SKK辞書", status: "active", ai: false, live: false, url: "https://github.com/mtgto/macSKK", developer: "mtgto", note: "Swift/SwiftUI製のmacOS用SKK。2023年8月リリース、開発継続中" },
   { name: "mazec", type: "ime", platforms: ["ios", "android", "windows"], license: "paid", price: "有料", engine: "独自（手書き認識）", status: "active", ai: false, live: false, url: "https://product.metamoji.com/ja/anytime/mazec.html", developer: "MetaMoJi", note: "手書き日本語入力。交ぜ書き変換対応、MetaMoJi製" },
 
-  { name: "Jasmine", type: "ime", platforms: ["android", "windows"], license: "oss", price: "無料", engine: "Jasmine変換", status: "active", ai: false, live: false, url: "https://zenn.dev/pakutoma/articles/832091bb49b794", developer: "pakutoma", note: "ニューラルモデルを使わずAJIMEE-BenchでZenzai超えを謳う新IME（2026-12）" },
+  { name: "Jasmine", type: "ime", platforms: ["android", "windows"], license: "oss", price: "無料", engine: "Jasmine変換", status: "active", ai: false, live: false, url: "https://zenn.dev/pakutoma/articles/832091bb49b794", developer: "pakutoma", note: "Mozc候補をLightGBMで並べ替える非ニューラル構成。ベンチマーク数値は容量帯・評価セットで変わるため要確認（2026-12）" },
   { name: "CSKK", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "SKK辞書", status: "active", ai: false, live: false, url: "", note: "fcitx5向けSKK実装（fcitx5-cskk）" },
   { name: "OpenWnn", type: "ime", platforms: ["android"], license: "oss", price: "無料", engine: "Wnn", status: "abandoned", ai: false, live: false, url: "", note: "Android初期のOSS日本語入力。ArtIME等の派生あり" },
 
@@ -57,7 +58,7 @@ const IME_DATA = [
 
   // --- ベンチマーク ---
   { name: "AJIMEE-Bench", type: "benchmark", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "https://github.com/azooKey/AJIMEE-Bench", note: "Miwa（azooKey）作成のかな漢字変換ベンチマーク。Acc@1とCER、変換速度を測る。Mozc 55.0% / zenz-v3.2-small 85.0%" },
-  { name: "LREC-2026 Japanese IME Benchmark", type: "benchmark", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "", note: "50件の評価セット。combu等の比較に使われている" },
+  { name: "Benchmarking LLMs for Chinese and Japanese IMEs (LREC 2026)", type: "benchmark", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "", note: "Zou et al. 中国語・日本語IMEの音声→文字生成と誤り訂正の2タスク。データセット・評価スクリプト公開" },
 
   // --- IME（追加） ---
   { name: "Sumire", type: "ime", platforms: ["android"], license: "oss", price: "無料", engine: "Mozc系", status: "active", ai: true, live: false, url: "https://github.com/KazumaProject/JapaneseKeyboard", developer: "KazumaProject", note: "完全オフライン・プライバシー重視のAndroid日本語キーボード。Mozc辞書基盤、カスタムキーボード定義可" },
@@ -88,7 +89,7 @@ const IME_DATA = [
   { name: "飛鳥配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "親指シフト改良、連続シフトと清濁分置" },
   { name: "蜂蜜小梅配列", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "小梅配列＋蜂蜜マトリックスで拗音を同時打鍵" },
   { name: "カタナ式", type: "layout", platforms: ["windows", "macos", "linux"], license: "", price: "-", engine: "-", status: "maintenance", ai: false, live: false, url: "", note: "人差し指と中指中心の行段系配列" },
-  { name: "GODAN", type: "layout", platforms: ["android"], license: "oss", price: "無料", engine: "-", status: "beta", ai: false, live: false, url: "", note: "子音と母音を組み合わせるモバイルキーボード配列" },
+  { name: "GODAN", type: "layout", platforms: ["android", "ios"], license: "", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", developer: "Google", note: "Google日本語入力/GboardのGodanキーボード。子音と母音を組み合わせるモバイル配列" },
 
   // --- モバイルIME（追加） ---
   { name: "Microsoft SwiftKey", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://www.microsoft.com/ja-jp/swiftkey", developer: "Microsoft", note: "予測変換とグライド入力が強いモバイルキーボード" },

@@ -1,155 +1,239 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日本語IMEまとめリスト</title>
+<meta name="description" content="日本語IME・変換エンジン・辞書・配列・音声入力のまとめ。OS、ライセンス、開発状況、AI変換、ライブ変換で絞り込めます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light dark;
-    --bg: #fafafa; --surface: #ffffff; --surface2: #f0f0f0;
-    --text: #222222; --muted: #666666; --border: #dddddd; --accent: #2563eb;
+:root{
+  --paper:#eceff2; --surface:#fff; --ink:#161b26; --muted:#586174; --line:#d3d9e0;
+  --accent:#3340c8; --accent-soft:#e4e7fb;
+  --st-active:#0d7560; --st-beta:#9a5f08; --st-maintenance:#586174; --st-abandoned:#a02f48;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#12151c; --surface:#1a1f29; --ink:#e8ebf1; --muted:#9aa4b6; --line:#2d3441;
+    --accent:#8e99ff; --accent-soft:#252a45;
+    --st-active:#4fd1b0; --st-beta:#e6a84a; --st-maintenance:#9aa4b6; --st-abandoned:#ef8099;
+    color-scheme:dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161616; --surface: #1f1f1f; --surface2: #2a2a2a;
-      --text: #e8e8e8; --muted: #a3a3a3; --border: #333333; --accent: #7aa2f7; }
-  }
-  * { box-sizing: border-box; }
-  body { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0 auto; padding: 28px 16px 56px; line-height: 1.6; max-width: 1100px; background: var(--bg); color: var(--text); }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  body > p { color: var(--muted); margin: 0 0 20px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-  fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; margin: 0; min-width: 0; }
-  legend { font-size: .78rem; color: var(--muted); padding: 0 4px; }
-  label { margin-right: 8px; white-space: nowrap; cursor: pointer; font-size: .92rem; }
-  input[type="checkbox"] { accent-color: var(--accent); }
-  #search, #sort { padding: 7px 10px; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface2); color: var(--text); }
-  #search { width: min(300px, 100%); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-wrap: anywhere; }
-  .card h2 { font-size: 1.08rem; margin: 0 0 6px; }
-  .card a { color: var(--accent); text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-  .tags { font-size: .76rem; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 7px; }
-  .note { font-size: .9rem; color: var(--muted); margin-top: 6px; }
-  .count { color: var(--muted); margin-bottom: 10px; font-weight: 600; }
-  @media (max-width: 640px) {
-    body { padding: 18px 10px 40px; }
-    h1 { font-size: 1.35rem; }
-    .grid { grid-template-columns: 1fr; }
-    .filters { padding: 10px; gap: 8px; }
-    fieldset { flex: 1 1 100%; }
-    label { display: inline-block; margin-bottom: 4px; }
-    #search, #sort { width: 100%; }
-  }
-  @media (min-width: 1500px) { body { max-width: 1400px; } }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header.top{margin-bottom:2rem;max-width:44rem}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.25;margin:0 0 .75rem;font-weight:700;letter-spacing:.02em;
+  text-decoration:underline dotted var(--accent);text-decoration-thickness:3px;text-underline-offset:.28em}
+header.top p{margin:0;color:var(--muted)}
+header.top a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start}
+aside{position:sticky;top:1rem}
+.search{display:block;margin-bottom:1rem}
+.search span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--surface);
+  border:0;border-bottom:3px dotted var(--accent);border-radius:2px 2px 0 0;padding:.6rem .7rem}
+fieldset{border:0;margin:0 0 1rem;padding:0}
+legend{font-weight:700;font-size:.9rem;padding:0;margin-bottom:.25rem}
+.opt{display:flex;align-items:center;gap:.5rem;padding:.15rem 0;font-size:.92rem;cursor:pointer}
+.opt input{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
+.opt .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.sel{display:block;margin-bottom:1rem}
+.sel span{display:block;font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.45rem .5rem}
+button.reset{font:inherit;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:4px;padding:.4rem .8rem;cursor:pointer}
+button.reset:hover{background:var(--accent-soft)}
+details.filters>summary{display:none}
+.count{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
+.count b{color:var(--ink);font-size:1.15rem}
+h2.group{font-size:1rem;margin:1.8rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--ink)}
+h2.group:first-child{margin-top:0}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.85rem 1rem;margin-bottom:.6rem}
+.row h3{margin:0;font-size:1.08rem;line-height:1.4;display:inline}
+.row h3 a{text-decoration:none;border-bottom:1px solid var(--line)}
+.row h3 a:hover{border-color:var(--accent);color:var(--accent)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.st{font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:.35rem}
+.st::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:currentColor}
+.st.active{color:var(--st-active)}.st.beta{color:var(--st-beta)}
+.st.maintenance{color:var(--st-maintenance)}.st.abandoned{color:var(--st-abandoned)}
+.tag{font-size:.76rem;border:1px solid var(--line);border-radius:3px;padding:0 .4rem;color:var(--muted);white-space:nowrap}
+.tag.flag{border-color:var(--accent);color:var(--accent)}
+.tag.lic{color:var(--ink)}
+.plat{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.4rem}
+.note{margin:.45rem 0 0;font-size:.93rem}
+.meta{margin:.4rem 0 0;font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.meta b{font-weight:500;color:var(--ink)}
+.empty{padding:2rem 1rem;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:6px}
+.empty p{margin:0 0 1rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static}
+  details.filters>summary{display:block;cursor:pointer;font-weight:700;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+  details.filters[open]>summary{margin-bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<h1>日本語IMEまとめリスト</h1>
-<p>全プラットフォームの日本語IMEと変換エンジンのまとめ。掲載・修正はGitHubのPull Requestで受け付けています。</p>
-
-<div class="filters">
-  <fieldset>
-    <legend>種類</legend>
-    <label><input type="checkbox" class="f-type" value="ime" checked> IME</label>
-    <label><input type="checkbox" class="f-type" value="engine" checked> 変換エンジン</label>
-    <label><input type="checkbox" class="f-type" value="framework" checked> フレームワーク</label>
-    <label><input type="checkbox" class="f-type" value="benchmark" checked> ベンチマーク</label>
-    <label><input type="checkbox" class="f-type" value="dictionary" checked> 辞書</label>
-    <label><input type="checkbox" class="f-type" value="layout" checked> 配列・入力方式</label>
-    <label><input type="checkbox" class="f-type" value="voice" checked> 音声入力</label>
-  </fieldset>
-  <fieldset>
-    <legend>プラットフォーム</legend>
-    <label><input type="checkbox" class="f-platform" value="windows"> Windows</label>
-    <label><input type="checkbox" class="f-platform" value="macos"> macOS</label>
-    <label><input type="checkbox" class="f-platform" value="linux"> Linux</label>
-    <label><input type="checkbox" class="f-platform" value="android"> Android</label>
-    <label><input type="checkbox" class="f-platform" value="ios"> iOS</label>
-  </fieldset>
-  <fieldset>
-    <legend>ライセンス</legend>
-    <label><input type="checkbox" class="f-license" value="oss"> OSS</label>
-    <label><input type="checkbox" class="f-license" value="free"> 無料（非OSS）</label>
-    <label><input type="checkbox" class="f-license" value="paid"> 有料</label>
-  </fieldset>
-  <fieldset>
-    <legend>機能</legend>
-    <label><input type="checkbox" id="f-ai"> AI変換</label>
-    <label><input type="checkbox" id="f-live"> ライブ変換</label>
-  </fieldset>
-  <fieldset>
-    <legend>開発状況</legend>
-    <label><input type="checkbox" class="f-status" value="active" checked> 開発中</label>
-    <label><input type="checkbox" class="f-status" value="beta"> ベータ</label>
-    <label><input type="checkbox" class="f-status" value="maintenance" checked> 保守</label>
-    <label><input type="checkbox" class="f-status" value="abandoned"> 終了</label>
-  </fieldset>
-  <input id="search" type="search" placeholder="名前・メモで検索">
-  <select id="sort"><option value="type">種類順</option><option value="name">名前順</option><option value="status">開発状況順</option></select>
+<div class="wrap">
+  <header class="top">
+    <h1>日本語IMEまとめリスト</h1>
+    <p>IME、変換エンジン、辞書、配列、音声入力までを一覧にしています。掲載や修正は <a href="https://github.com/Raruasu/ja-ime-list">GitHub</a> の Pull Request で受け付けています。</p>
+  </header>
+  <noscript><p>この一覧は JavaScript で表示します。データは <a href="https://github.com/Raruasu/ja-ime-list/blob/main/data.js">data.js</a> で確認できます。</p></noscript>
+  <div class="layout">
+    <aside>
+      <details class="filters" id="filters" open>
+        <summary>絞り込み</summary>
+        <label class="search"><span>検索</span><input id="q" type="search" placeholder="名前・説明・エンジンで検索" autocomplete="off"></label>
+        <div id="groups"></div>
+        <fieldset><legend>機能</legend>
+          <label class="opt"><input type="checkbox" id="ai">AI変換あり</label>
+          <label class="opt"><input type="checkbox" id="live">ライブ変換あり</label>
+        </fieldset>
+        <label class="sel"><span>並び順</span>
+          <select id="sort">
+            <option value="type">種類順</option>
+            <option value="name">名前順</option>
+            <option value="status">開発状況順</option>
+            <option value="checked">確認日が新しい順</option>
+          </select>
+        </label>
+        <button type="button" class="reset" id="reset">条件をクリア</button>
+      </details>
+    </aside>
+    <main>
+      <p class="count" aria-live="polite" id="count"></p>
+      <div id="list"></div>
+      <footer>各製品名は各権利者の商標です。情報は変わることがあるため、導入前に公式サイトで確認してください。</footer>
+    </main>
+  </div>
 </div>
-
-<div class="count" id="count"></div>
-<div class="grid" id="grid"></div>
-
 <script src="data.js"></script>
 <script>
-const PLATFORM_LABEL = { windows: "Windows", macos: "macOS", linux: "Linux", android: "Android", ios: "iOS" };
-const LICENSE_LABEL = { oss: "OSS", free: "無料", paid: "有料" };
-const STATUS_LABEL = { active: "開発中", maintenance: "保守", abandoned: "終了", beta: "ベータ" };
+(function(){
+"use strict";
+var LABEL={
+  type:{ime:"IME",engine:"変換エンジン",framework:"フレームワーク",benchmark:"ベンチマーク",dictionary:"辞書",layout:"配列・入力方式",voice:"音声入力"},
+  platform:{windows:"Windows",macos:"macOS",linux:"Linux",android:"Android",ios:"iOS"},
+  license:{oss:"OSS",free:"無料（非OSS）",paid:"有料"},
+  status:{active:"開発中",beta:"ベータ",maintenance:"保守",abandoned:"終了"}
+};
+var TITLE={type:"種類",platform:"プラットフォーム",license:"ライセンス",status:"開発状況"};
+var data=(typeof IME_DATA!=="undefined"&&Array.isArray(IME_DATA))?IME_DATA:[];
+var sel={type:new Set(),platform:new Set(),license:new Set(),status:new Set()};
+var $=function(id){return document.getElementById(id)};
+var listEl=$("list"),countEl=$("count"),groupsEl=$("groups");
 
-function checkedValues(cls) {
-  return [...document.querySelectorAll("." + cls + ":checked")].map(el => el.value);
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lab(k,v){return LABEL[k][v]||v}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:""}
+function values(k){
+  var known=Object.keys(LABEL[k]),seen={};
+  data.forEach(function(d){(k==="platform"?(d.platforms||[]):[d[k]]).forEach(function(v){if(v)seen[v]=1})});
+  return known.filter(function(v){return seen[v]}).concat(Object.keys(seen).filter(function(v){return known.indexOf(v)<0}));
 }
-
-function render() {
-  const types = checkedValues("f-type");
-  const platforms = checkedValues("f-platform");
-  const licenses = checkedValues("f-license");
-  const statuses = checkedValues("f-status");
-  const aiOnly = document.getElementById("f-ai").checked;
-  const liveOnly = document.getElementById("f-live").checked;
-  const q = document.getElementById("search").value.trim().toLowerCase();
-
-  const sort = document.getElementById("sort").value;
-  const typeOrder = {ime:0,engine:1,framework:2,benchmark:3,dictionary:4,layout:5,voice:6};
-  const statusOrder = {active:0,beta:1,maintenance:2,abandoned:3};
-  const items = IME_DATA.filter(d =>
-    types.includes(d.type) &&
-    (platforms.length === 0 || platforms.every(p => d.platforms.includes(p))) &&
-    (licenses.length === 0 || (!d.license || licenses.includes(d.license))) &&
-    (statuses.length === 0 || statuses.includes(d.status)) &&
-    (!aiOnly || d.ai) &&
-    (!liveOnly || d.live) &&
-    (q === "" || (d.name + " " + d.note + " " + d.engine).toLowerCase().includes(q))
-  );
-
-  items.sort((a,b) => sort === "name" ? a.name.localeCompare(b.name, "ja")
-    : sort === "status" ? (statusOrder[a.status]-statusOrder[b.status]) || a.name.localeCompare(b.name, "ja")
-    : (typeOrder[a.type]-typeOrder[b.type]) || a.name.localeCompare(b.name, "ja"));
-  document.getElementById("count").textContent = items.length + " 件";
-  document.getElementById("grid").innerHTML = items.map(d => `
-    <div class="card">
-      <h2>${d.url ? `<a href="${d.url}">${d.name}</a>` : d.name}</h2>
-      <div class="tags">
-        <span class="tag">${{ime:"IME",engine:"変換エンジン",framework:"フレームワーク",benchmark:"ベンチマーク",dictionary:"辞書",layout:"配列・入力方式",voice:"音声入力"}[d.type] || d.type}</span>
-        ${d.platforms.map(p => `<span class="tag">${PLATFORM_LABEL[p]}</span>`).join("")}
-        <span class="tag">${LICENSE_LABEL[d.license] || d.license}</span>
-        <span class="tag">${STATUS_LABEL[d.status] || d.status}</span>
-        ${d.ai ? '<span class="tag">AI変換</span>' : ""}
-        ${d.live ? '<span class="tag">ライブ変換</span>' : ""}
-      </div>
-      ${d.developer ? `<div>開発: ${d.developer}</div>` : ""}
-      ${d.price ? `<div>価格: ${d.price}</div>` : ""}
-      ${d.engine && d.engine !== "-" ? `<div>変換エンジン: ${d.engine}</div>` : ""}
-      <div class="note">${d.note}</div>
-    </div>`).join("");
+function field(d,k){return k==="platform"?(d.platforms||[]):[d[k]]}
+function matches(d,skip){
+  var q=$("q").value.trim().toLowerCase();
+  if(q){
+    var hay=[d.name,d.note,d.engine,d.developer].join(" ").toLowerCase();
+    if(q.split(/\s+/).some(function(t){return hay.indexOf(t)<0}))return false;
+  }
+  if($("ai").checked&&!d.ai)return false;
+  if($("live").checked&&!d.live)return false;
+  for(var k in sel){
+    if(k===skip||!sel[k].size)continue;
+    if(!field(d,k).some(function(v){return sel[k].has(v)}))return false;
+  }
+  return true;
 }
-
-document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", render));
-render();
+function buildGroups(){
+  groupsEl.innerHTML="";
+  ["type","platform","license","status"].forEach(function(k){
+    var fs=document.createElement("fieldset"),lg=document.createElement("legend");
+    lg.textContent=TITLE[k];fs.appendChild(lg);
+    values(k).forEach(function(v){
+      var l=document.createElement("label");l.className="opt";
+      l.innerHTML='<input type="checkbox" data-k="'+k+'" value="'+esc(v)+'">'+esc(lab(k,v))+'<span class="n" data-n="'+k+':'+esc(v)+'"></span>';
+      fs.appendChild(l);
+    });
+    groupsEl.appendChild(fs);
+  });
+}
+function updateCounts(){
+  document.querySelectorAll("[data-n]").forEach(function(el){
+    var p=el.getAttribute("data-n").split(":"),k=p[0],v=p.slice(1).join(":");
+    el.textContent=data.filter(function(d){return matches(d,k)&&field(d,k).indexOf(v)>=0}).length;
+  });
+}
+function order(k){return Object.keys(LABEL[k])}
+function sortRows(rows,mode){
+  var t=order("type"),s=order("status");
+  function ix(a,v){var i=a.indexOf(v);return i<0?99:i}
+  var byName=function(a,b){return String(a.name).localeCompare(String(b.name),"ja")};
+  rows.sort(function(a,b){
+    if(mode==="name")return byName(a,b);
+    if(mode==="status")return ix(s,a.status)-ix(s,b.status)||byName(a,b);
+    if(mode==="checked")return String(b.checked||"").localeCompare(String(a.checked||""))||byName(a,b);
+    return ix(t,a.type)-ix(t,b.type)||byName(a,b);
+  });
+  return rows;
+}
+function row(d){
+  var u=safeUrl(d.url),name=u?'<a href="'+esc(u)+'" rel="noopener">'+esc(d.name)+'</a>':esc(d.name);
+  var tags='<span class="tag">'+esc(lab("type",d.type))+'</span><span class="tag lic">'+esc(lab("license",d.license))+'</span>';
+  if(d.ai)tags+='<span class="tag flag">AI変換</span>';
+  if(d.live)tags+='<span class="tag flag">ライブ変換</span>';
+  var plat=(d.platforms||[]).map(function(p){return '<span class="tag">'+esc(lab("platform",p))+'</span>'}).join("");
+  var meta=[];
+  if(d.price&&d.price!=="-")meta.push('<span>価格 <b>'+esc(d.price)+'</b></span>');
+  if(d.engine&&d.engine!=="-")meta.push('<span>エンジン <b>'+esc(d.engine)+'</b></span>');
+  if(d.developer)meta.push('<span>開発 <b>'+esc(d.developer)+'</b></span>');
+  if(d.checked)meta.push('<span>確認 <b>'+esc(d.checked)+'</b></span>');
+  return '<article class="row"><div class="head"><h3>'+name+'</h3><span class="st '+esc(d.status)+'">'+esc(lab("status",d.status))+'</span>'+tags+'</div>'
+    +(plat?'<div class="plat">'+plat+'</div>':'')
+    +(d.note?'<p class="note">'+esc(d.note)+'</p>':'')
+    +(meta.length?'<p class="meta">'+meta.join("")+'</p>':'')+'</article>';
+}
+function render(){
+  var mode=$("sort").value,rows=sortRows(data.filter(function(d){return matches(d)}),mode);
+  countEl.innerHTML='<b>'+rows.length+'</b> 件 / 全 '+data.length+' 件';
+  if(!data.length){listEl.innerHTML='<div class="empty"><p>データを読み込めませんでした。data.js が同じフォルダにあるか確認してください。</p></div>';return}
+  if(!rows.length){listEl.innerHTML='<div class="empty"><p>条件に合う項目がありません。条件を減らすと見つかるかもしれません。</p><button type="button" class="reset" id="reset2">条件をクリア</button></div>';
+    $("reset2").addEventListener("click",reset);updateCounts();return}
+  var html="",cur=null;
+  rows.forEach(function(d){
+    if(mode==="type"&&d.type!==cur){cur=d.type;html+='<h2 class="group">'+esc(lab("type",cur))+'</h2>'}
+    html+=row(d);
+  });
+  listEl.innerHTML=html;updateCounts();
+}
+function reset(){
+  $("q").value="";$("ai").checked=false;$("live").checked=false;
+  Object.keys(sel).forEach(function(k){sel[k].clear()});
+  document.querySelectorAll("#groups input").forEach(function(i){i.checked=false});
+  render();
+}
+groupsEl.addEventListener("change",function(e){
+  var t=e.target;if(!t.dataset.k)return;
+  t.checked?sel[t.dataset.k].add(t.value):sel[t.dataset.k].delete(t.value);render();
+});
+["q","ai","live","sort"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",render)});
+$("reset").addEventListener("click",reset);
+if(window.matchMedia("(max-width:820px)").matches)$("filters").removeAttribute("open");
+buildGroups();render();
+})();
 </script>
 </body>
 </html>

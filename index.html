@@ -1183,7 +1183,7 @@ var LABEL={
 var TITLE={type:"種類",platform:"プラットフォーム",license:"ライセンス",status:"開発状況",licdetail:"ライセンス詳細"};
 var GROUPS=["type","platform","license","status","licdetail"];
 var data=(typeof IME_DATA!=="undefined"&&Array.isArray(IME_DATA))?IME_DATA:[];
-var sel={type:new Set(),platform:new Set(),license:new Set(),status:new Set(),licdetail:new Set()};
+var sel={type:new Set(),platform:new Set(),license:new Set(),status:new Set(["active","maintenance"]),licdetail:new Set()};
 var $=function(id){return document.getElementById(id)};
 var listEl=$("list"),countEl=$("count"),groupsEl=$("groups");
 var curQTokens=[],curAI=false,curLive=false;
@@ -1262,13 +1262,13 @@ function buildGroups(){
     bd.className="fg-body";
     values(k).forEach(function(v){
       var l=document.createElement("label");l.className="opt";
-      l.innerHTML='<input type="checkbox" data-k="'+k+'" value="'+esc(v)+'">'+esc(lab(k,v))+'<span class="n" data-n="'+k+':'+esc(v)+'"></span>';
+      l.innerHTML='<input type="checkbox" data-k="'+k+'" value="'+esc(v)+'"'+(sel[k].has(v)?" checked":"")+'>'+esc(lab(k,v))+'<span class="n" data-n="'+k+':'+esc(v)+'"></span>';
       bd.appendChild(l);
     });
     dt.appendChild(sm);dt.appendChild(bd);
     groupsEl.appendChild(dt);
   });
-  document.querySelectorAll("#groups input").forEach(function(i){i.checked=sel[i.dataset.k].has(i.value)});
+  document.querySelectorAll("#groups input").forEach(function(i){i.checked=sel[i.dataset.k].has(i.value);i.toggleAttribute("checked",i.checked)});
 }
 function updateBadges(){
   var total=(curQTokens.length?1:0)+(curAI?1:0)+(curLive?1:0);
@@ -1363,6 +1363,7 @@ function applyParams(){
     sel[k].clear();
     var v=p.get(k);if(v)v.split(",").forEach(function(x){if(x)sel[k].add(x)});
   });
+  if(!p.get("status")){sel.status.add("active");sel.status.add("maintenance")}
   $("ai").checked=p.get("ai")==="1";
   $("live").checked=p.get("live")==="1";
   var sort=p.get("sort");
@@ -1370,7 +1371,7 @@ function applyParams(){
   var compact=p.get("density")==="compact";
   document.body.classList.toggle("compact",compact);
   var dt=$("density-toggle");if(dt){dt.setAttribute("aria-pressed",compact?"true":"false");dt.textContent=compact?"通常表示":"コンパクト表示"}
-  document.querySelectorAll("#groups input").forEach(function(i){i.checked=sel[i.dataset.k].has(i.value)});
+  document.querySelectorAll("#groups input").forEach(function(i){i.checked=sel[i.dataset.k].has(i.value);i.toggleAttribute("checked",i.checked)});
 }
 function render(){
   refreshCache();
@@ -1395,7 +1396,8 @@ function render(){
 function reset(){
   $("q").value="";$("ai").checked=false;$("live").checked=false;
   Object.keys(sel).forEach(function(k){sel[k].clear()});
-  document.querySelectorAll("#groups input").forEach(function(i){i.checked=false});
+  sel.status.add("active");sel.status.add("maintenance");
+  document.querySelectorAll("#groups input").forEach(function(i){i.checked=sel[i.dataset.k].has(i.value);i.toggleAttribute("checked",i.checked)});
   render();
   $("q").focus();
 }

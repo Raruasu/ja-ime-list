@@ -25,7 +25,7 @@ const IME_DATA = [
   { name: "SKK", type: "ime", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "SKK辞書", status: "maintenance", ai: false, live: false, url: "https://skk-dev.github.io/", note: "fcitx5-skk / ibus-skk / CSKK等。実装多数" },
   { name: "KKC", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "libkkc", status: "maintenance", ai: false, live: false, url: "https://github.com/ueno/libkkc", note: "fcitx5-kkc / ibus-kkc" },
   { name: "Gboard", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://support.google.com/gboard", developer: "Google", note: "Google製モバイルキーボード" },
-  { name: "Simeji", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料（課金あり）", engine: "独自", status: "active", ai: false, live: false, url: "https://simeji.me/", developer: "バイドゥ", note: "顔文字・きせかえが強いモバイルキーボード" },
+  { name: "Simeji", type: "ime", platforms: ["android", "ios"], license: "free", price: "無料（課金あり）", engine: "独自", status: "active", ai: true, live: false, url: "https://simeji.me/", developer: "バイドゥ", note: "顔文字・きせかえが強い。SimejiAI・クラウド超変換・AI音声入力あり（変換エンジン自体のAI化とは別）" },
   { name: "Flick", type: "ime", platforms: ["ios", "android"], license: "free", price: "無料（課金あり）", engine: "独自", status: "active", ai: false, live: false, url: "https://flick.evixar.com/", developer: "IO", note: "フリック入力特化のモバイルキーボード" },
 
   { name: "CorvusSKK", type: "ime", platforms: ["windows"], license: "oss", price: "無料", engine: "SKK辞書", status: "active", ai: false, live: false, url: "https://github.com/nathancorvussolis/corvusskk", developer: "nathancorvussolis", note: "Windows用SKK風IME。Windows 10/11対応" },
@@ -38,7 +38,8 @@ const IME_DATA = [
   { name: "OpenWnn", type: "ime", platforms: ["android"], license: "oss", price: "無料", engine: "Wnn", status: "abandoned", ai: false, live: false, url: "", note: "Android初期のOSS日本語入力。ArtIME等の派生あり" },
 
   // --- 変換エンジン ---
-  { name: "zenz / sweet-zenz", type: "engine", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "-", status: "active", ai: true, live: false, url: "", developer: "Miwa / はる", note: "ニューラルかな漢字変換。Sweet IMEのAI変換、Mozkeyの文脈補正に採用" },
+  { name: "zenz", type: "engine", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "-", status: "active", ai: true, live: false, url: "", developer: "Miwa", note: "ニューラルかな漢字変換モデル。Zenzaiの基盤、Mozkeyの文脈補正に採用" },
+  { name: "sweet-zenz", type: "engine", platforms: ["linux", "windows", "macos"], license: "oss", price: "無料", engine: "-", status: "active", ai: true, live: false, url: "", developer: "はる", note: "zenzを追加学習したモデル。Sweet IMEのAI変換に採用（v1.2）" },
   { name: "Zenzai", type: "engine", platforms: ["ios", "macos"], license: "oss", price: "無料（MIT）", engine: "-", status: "active", ai: true, live: true, url: "https://github.com/azooKey/AzooKeyKanaKanjiConverter", developer: "三輪敬太", note: "azooKeyのニューラルかな漢字変換。zenzモデルを利用、推論はローカル" },
   { name: "AzooKeyKanaKanjiConverter", type: "engine", platforms: ["ios", "macos", "android", "linux", "windows"], license: "oss", price: "無料（MIT）", engine: "-", status: "active", ai: true, live: true, url: "https://github.com/azooKey/AzooKeyKanaKanjiConverter", note: "azooKeyの変換エンジンを切り出したSwift Package。クロスプラットフォーム" },
   { name: "Mozcエンジン", type: "engine", platforms: ["linux", "windows", "macos", "android"], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "https://github.com/google/mozc", note: "統計的変換" },
@@ -61,8 +62,8 @@ const IME_DATA = [
   { name: "Benchmarking LLMs for Chinese and Japanese IMEs (LREC 2026)", type: "benchmark", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "", note: "Zou et al. 中国語・日本語IMEの音声→文字生成と誤り訂正の2タスク。データセット・評価スクリプト公開" },
 
   // --- IME（追加） ---
-  { name: "Sumire", type: "ime", platforms: ["android"], license: "oss", price: "無料", engine: "Mozc系", status: "active", ai: true, live: false, url: "https://github.com/KazumaProject/JapaneseKeyboard", developer: "KazumaProject", note: "完全オフライン・プライバシー重視のAndroid日本語キーボード。Mozc辞書基盤、カスタムキーボード定義可" },
-  { name: "akaza", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://github.com/akaza-im/akaza", note: "IBus向け日本語IME" },
+  { name: "Sumire", type: "ime", platforms: ["android"], license: "oss", price: "無料", engine: "Mozc系", status: "active", ai: true, live: false, url: "https://github.com/KazumaProject/JapaneseKeyboard", developer: "KazumaProject", note: "完全オフライン・プライバシー重視（MIT）。AI機能（Zenz/Gemma）は任意でF-Droid Lite版には含まれない" },
+  { name: "akaza", type: "ime", platforms: ["linux"], license: "oss", price: "無料", engine: "独自", status: "active", ai: false, live: false, url: "https://github.com/akaza-im/akaza", note: "IBus向け。Rust製、2gram言語モデルの統計的変換（MIT）。開発途中で非互換変更が入り得る" },
   { name: "Social IME", type: "ime", platforms: ["windows", "macos"], license: "free", price: "無料", engine: "独自（クラウド）", status: "abandoned", ai: false, live: false, url: "", note: "みんなの辞書を使うクラウド型IME" },
   { name: "ことえり", type: "ime", platforms: ["macos"], license: "free", price: "OS同梱", engine: "独自", status: "abandoned", ai: false, live: false, url: "", developer: "Apple", note: "旧macOS標準。現在のApple日本語入力の前身" },
   { name: "Japanist", type: "ime", platforms: ["windows"], license: "paid", price: "有料", engine: "独自", status: "maintenance", ai: false, live: false, url: "", developer: "富士通", note: "富士通。親指シフト対応で知られる" },
@@ -76,7 +77,7 @@ const IME_DATA = [
   { name: "UniDic", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "https://clrd.ninjal.ac.jp/unidic/", note: "国立国語研究所の形態素解析辞書" },
   { name: "Mozc UT辞書", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "active", ai: false, live: false, url: "https://github.com/utuhiro78/merge-ut-dictionaries", note: "utuhiro78作。SudachiDict/NEologd/人名/地名/Wikipedia見出し等をMozc用に整えた辞書群" },
   { name: "hajime-dictionary", type: "dictionary", platforms: [], license: "oss", price: "無料（CC BY-SA 4.0）", engine: "-", status: "active", ai: false, live: false, url: "https://github.com/KikuchiTomo/hajime-dictionary", note: "azooKey辞書にMozc/UT/NEologd/SudachiDict等を足した約432万語" },
-  { name: "IPAdic", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "maintenance", ai: false, live: false, url: "https://taku910.github.io/mecab/", note: "MeCabの標準辞書。多くの辞書の品詞体系の基準" },
+  { name: "IPAdic", type: "dictionary", platforms: [], license: "oss", price: "無料", engine: "-", status: "abandoned", ai: false, live: false, url: "https://taku910.github.io/mecab/", note: "MeCabの標準辞書。更新は長く止まっているが品詞体系の基準として使われる" },
 
   // --- 配列・入力方式 ---
   { name: "QWERTYローマ字", type: "layout", platforms: ["windows", "macos", "linux", "android", "ios"], license: "", price: "-", engine: "-", status: "active", ai: false, live: false, url: "", note: "標準のローマ字入力" },

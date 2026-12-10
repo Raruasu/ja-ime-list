@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語IMEまとめリスト</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f9fc; --surface: #ffffff; --surface2: #eef2f8;
+    --text: #1a1c1e; --muted: #5f6368; --border: #d7dde6;
+    --accent: #415f91; --accent-bg: #d7e3f8; --on-accent: #ffffff;
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318; --surface: #1b1e26; --surface2: #242833;
+      --text: #e3e6ec; --muted: #a8adb8; --border: #333947;
+      --accent: #a9c6f5; --accent-bg: #2c3d5c; --on-accent: #10233f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0 auto; padding: 32px 16px 64px; line-height: 1.6; max-width: 1200px; background: var(--bg); color: var(--text); }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; letter-spacing: .02em; }
+  body > p { color: var(--muted); margin: 0 0 24px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); position: sticky; top: 12px; z-index: 10; }
+  fieldset { border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px; margin: 0; }
+  legend { font-size: .8rem; color: var(--muted); padding: 0 4px; }
+  label { margin-right: 10px; white-space: nowrap; cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--accent); }
+  #search, #sort { padding: 8px 14px; font-size: 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface2); color: var(--text); }
+  #search { width: min(320px, 90vw); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  .card a { color: var(--accent); text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+  .tags { font-size: .78rem; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag { background: var(--accent-bg); color: var(--text); border-radius: 999px; padding: 2px 10px; }
+  .note { font-size: .92rem; color: var(--muted); margin-top: 8px; }
+  .count { color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>日本語IMEまとめリスト</h1>
+<p>全プラットフォームの日本語IMEと変換エンジンのまとめ。掲載・修正はGitHubのPull Requestで受け付けています。</p>
+
+<div class="filters">
+  <fieldset>
+    <legend>種類</legend>
+    <label><input type="checkbox" class="f-type" value="ime" checked> IME</label>
+    <label><input type="checkbox" class="f-type" value="engine" checked> 変換エンジン</label>
+    <label><input type="checkbox" class="f-type" value="framework" checked> フレームワーク</label>
+    <label><input type="checkbox" class="f-type" value="benchmark" checked> ベンチマーク</label>
+    <label><input type="checkbox" class="f-type" value="dictionary" checked> 辞書</label>
+    <label><input type="checkbox" class="f-type" value="layout" checked> 配列・入力方式</label>
+    <label><input type="checkbox" class="f-type" value="voice" checked> 音声入力</label>
+  </fieldset>
+  <fieldset>
+    <legend>プラットフォーム</legend>
+    <label><input type="checkbox" class="f-platform" value="windows"> Windows</label>
+    <label><input type="checkbox" class="f-platform" value="macos"> macOS</label>
+    <label><input type="checkbox" class="f-platform" value="linux"> Linux</label>
+    <label><input type="checkbox" class="f-platform" value="android"> Android</label>
+    <label><input type="checkbox" class="f-platform" value="ios"> iOS</label>
+  </fieldset>
+  <fieldset>
+    <legend>ライセンス</legend>
+    <label><input type="checkbox" class="f-license" value="oss"> OSS</label>
+    <label><input type="checkbox" class="f-license" value="free"> 無料（非OSS）</label>
+    <label><input type="checkbox" class="f-license" value="paid"> 有料</label>
+  </fieldset>
+  <fieldset>
+    <legend>機能</legend>
+    <label><input type="checkbox" id="f-ai"> AI変換</label>
+    <label><input type="checkbox" id="f-live"> ライブ変換</label>
+  </fieldset>
+  <fieldset>
+    <legend>開発状況</legend>
+    <label><input type="checkbox" class="f-status" value="active"> 開発中</label>
+    <label><input type="checkbox" class="f-status" value="beta"> ベータ</label>
+    <label><input type="checkbox" class="f-status" value="maintenance"> 保守</label>
+    <label><input type="checkbox" class="f-status" value="abandoned"> 終了</label>
+  </fieldset>
+  <input id="search" type="search" placeholder="名前・メモで検索">
+  <select id="sort"><option value="type">種類順</option><option value="name">名前順</option><option value="status">開発状況順</option></select>
+</div>
+
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+
+<script src="data.js"></script>
+<script>
+const PLATFORM_LABEL = { windows: "Windows", macos: "macOS", linux: "Linux", android: "Android", ios: "iOS" };
+const LICENSE_LABEL = { oss: "OSS", free: "無料", paid: "有料" };
+const STATUS_LABEL = { active: "開発中", maintenance: "保守", abandoned: "終了", beta: "ベータ" };
+
+function checkedValues(cls) {
+  return [...document.querySelectorAll("." + cls + ":checked")].map(el => el.value);
+}
+
+function render() {
+  const types = checkedValues("f-type");
+  const platforms = checkedValues("f-platform");
+  const licenses = checkedValues("f-license");
+  const statuses = checkedValues("f-status");
+  const aiOnly = document.getElementById("f-ai").checked;
+  const liveOnly = document.getElementById("f-live").checked;
+  const q = document.getElementById("search").value.trim().toLowerCase();
+
+  const sort = document.getElementById("sort").value;
+  const typeOrder = {ime:0,engine:1,framework:2,benchmark:3,dictionary:4,layout:5,voice:6};
+  const statusOrder = {active:0,beta:1,maintenance:2,abandoned:3};
+  const items = IME_DATA.filter(d =>
+    types.includes(d.type) &&
+    (platforms.length === 0 || platforms.every(p => d.platforms.includes(p))) &&
+    (licenses.length === 0 || licenses.includes(d.license)) &&
+    (statuses.length === 0 || statuses.includes(d.status)) &&
+    (!aiOnly || d.ai) &&
+    (!liveOnly || d.live) &&
+    (q === "" || (d.name + " " + d.note + " " + d.engine).toLowerCase().includes(q))
+  );
+
+  items.sort((a,b) => sort === "name" ? a.name.localeCompare(b.name, "ja")
+    : sort === "status" ? (statusOrder[a.status]-statusOrder[b.status]) || a.name.localeCompare(b.name, "ja")
+    : (typeOrder[a.type]-typeOrder[b.type]) || a.name.localeCompare(b.name, "ja"));
+  document.getElementById("count").textContent = items.length + " 件";
+  document.getElementById("grid").innerHTML = items.map(d => `
+    <div class="card">
+      <h2>${d.url ? `<a href="${d.url}">${d.name}</a>` : d.name}</h2>
+      <div class="tags">
+        <span class="tag">${{ime:"IME",engine:"変換エンジン",framework:"フレームワーク",benchmark:"ベンチマーク",dictionary:"辞書",layout:"配列・入力方式",voice:"音声入力"}[d.type] || d.type}</span>
+        ${d.platforms.map(p => `<span class="tag">${PLATFORM_LABEL[p]}</span>`).join("")}
+        <span class="tag">${LICENSE_LABEL[d.license] || d.license}</span>
+        <span class="tag">${STATUS_LABEL[d.status] || d.status}</span>
+        ${d.ai ? '<span class="tag">AI変換</span>' : ""}
+        ${d.live ? '<span class="tag">ライブ変換</span>' : ""}
+      </div>
+      ${d.developer ? `<div>開発: ${d.developer}</div>` : ""}
+      ${d.price ? `<div>価格: ${d.price}</div>` : ""}
+      ${d.engine && d.engine !== "-" ? `<div>変換エンジン: ${d.engine}</div>` : ""}
+      <div class="note">${d.note}</div>
+    </div>`).join("");
+}
+
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

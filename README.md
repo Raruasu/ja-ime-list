@@ -12,7 +12,7 @@
 
 ## 掲載・修正の申請
 `data.js` に1件追加・修正してPull Requestを送ってください。
-項目は既存のエントリに合わせてください（name / type / platforms / license / price / engine / status / ai / live / url / developer / note）。任意で `licenseDetail`（SPDX名）/ `licenseUrl`（ライセンス本文へのリンク）/ `readmeUrl`（READMEへのリンク）を付けられます。
+項目は既存のエントリに合わせてください（name / type / platforms / license / price / engine / status / ai / live / url / developer / note）。任意で `licenseDetail`（SPDX名）/ `licenseUrl` / `readmeUrl` / `lang`（開発言語）を付けられます。
 情報源（公式サイト・リポジトリ・レビュー記事など）が分かる形だと助かります。
 
 ## 方針

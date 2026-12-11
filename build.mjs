@@ -38,6 +38,7 @@ const listHtml =
     .map((d) => {
       const name = d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name);
       const extra =
+        (d.lang ? ` 言語:${esc(d.lang)}` : "") +
         (d.licenseUrl
           ? ` <a href="${esc(d.licenseUrl)}" rel="noopener">ライセンス${d.licenseDetail ? `（${esc(d.licenseDetail)}）` : ""} ↗</a>`
           : "") +
